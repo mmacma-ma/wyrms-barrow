@@ -1,6 +1,6 @@
 // Offline support: serves the game from the cache and refreshes it in the background.
 // Change CACHE whenever you publish a new version so installed copies update.
-const CACHE = 'wyrms-barrow-v2';
+const CACHE = 'wyrms-barrow-v3';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

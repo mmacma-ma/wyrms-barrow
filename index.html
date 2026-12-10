@@ -60,6 +60,14 @@ h1,h2,h3{font-family:"Pirata One",Georgia,serif;font-weight:400;margin:0;line-he
 <symbol id="g-scroll" viewBox="0 0 24 24"><path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2M9 9h6M9 13h6"/></symbol>
 <symbol id="g-skull" viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-7 7c0 3 1 4 2 5v3h10v-3c1-1 2-2 2-5a7 7 0 0 0-7-7zM10 18v3M14 18v3"/><circle cx="9.5" cy="11" r="1.5"/><circle cx="14.5" cy="11" r="1.5"/></symbol>
 <symbol id="g-rock" viewBox="0 0 24 24"><path d="M3 19l3-9 6-4 6 4 3 9zM6 10l6 4 6-4M12 14v5"/></symbol>
+<symbol id="g-bow" viewBox="0 0 24 24"><path d="M7 3c8 4 8 14 0 18M7 3v18M5 12h15M17 9l3 3-3 3"/></symbol>
+<symbol id="g-arrow" viewBox="0 0 24 24"><path d="M4 20 19 5M13 4.5h6.5V11M4 20l1-4.5M4 20l4.5-1M7 17H3.5M7 17v3.5"/></symbol>
+<symbol id="g-snow" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></symbol>
+<symbol id="g-orb" viewBox="0 0 24 24"><circle cx="12" cy="10" r="6"/><path d="M9.5 8a3 3 0 0 1 2.5-2M8 21h8M10 16l-1 5M14 16l1 5"/></symbol>
+<symbol id="g-hourglass" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/></symbol>
+<symbol id="g-feather" viewBox="0 0 24 24"><path d="M20 4C10 4 5 10 5 19L19 5M5 19l-2 2M9 11h6M8 15h5"/></symbol>
+<symbol id="g-dagger" viewBox="0 0 24 24"><path d="M13 4h7v7l-9 9-7-7zM5 12l7 7M3 21l2.5-2.5"/></symbol>
+<symbol id="g-meteor" viewBox="0 0 24 24"><circle cx="15" cy="15" r="5"/><path d="M11 11 3 3M13 9 7 3M9 13 3 7"/></symbol>
 <symbol id="i-atk" viewBox="0 0 24 24"><path d="M20 3l-2 6-9.5 9.5-3-3L15 6zM4 14l6 6M3 21l3-3" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
 <symbol id="i-def" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="currentColor"/></symbol>
 <symbol id="i-buf" viewBox="0 0 24 24"><path d="M12 3l7 8h-4v9H9v-9H5z" fill="currentColor"/></symbol>
@@ -415,6 +423,21 @@ svg .o1{stroke:#1a120b;stroke-width:1.3;stroke-linejoin:round}
 .stats b{display:block;font:24px/1.1 Cinzel,serif;font-weight:900;color:var(--vel)}
 .stats span{font-size:14px;color:var(--mute)}
 @media(max-width:600px){.split{grid-template-columns:1fr}.evart{float:none;width:100%;margin:0 0 12px}}
+.pickp{width:min(1100px,100%)}
+.heroes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
+.hero{display:flex;flex-direction:column;border:1px solid #2c5f4c;border-radius:14px;background:#10281f;overflow:hidden}
+.hpic{height:190px;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(#24505a,#4f7d70 62%,#3f6b3a 62%,#1c3a22)}
+.hpic .sp{width:170px;height:170px}.hpic .sp svg{width:100%;height:100%;overflow:visible}
+.hinfo{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.hinfo h3{font-size:32px;color:var(--vel)}
+.htag{margin:0;color:var(--gold);font-family:Cinzel,serif;font-weight:700;font-size:15px}
+.hb{margin:0;color:var(--mute);font-size:16px}
+.hstats{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.hrel{font-size:14px;color:var(--mute);flex:1 1 140px}.hrel b{color:var(--ink);display:block}
+.hcard{--cw:112px;display:flex;justify-content:center;padding:6px 0}
+.hinfo .btn{margin-top:auto}
+.hinfo p{margin:0}
+@media(max-width:860px){.heroes{grid-template-columns:1fr}.hpic{height:128px}.hpic .sp{width:118px;height:118px}.hcard{display:none}.hinfo h3{font-size:28px}}
 #ovl{position:absolute;inset:0;z-index:100;background:rgba(4,12,9,.9);overflow:auto;padding:clamp(14px,3vw,36px) max(3vw,14px)}
 #ovl[hidden]{display:none}
 .ov-in{max-width:1000px;margin:0 auto}
@@ -452,9 +475,16 @@ const ST={
  tox:{n:'Plague Aura',c:'#9bd65a',d:n=>`Poisons all enemies for ${n} at the start of each turn.`},
  abf:{n:'Wrath',c:'#ff9a72',d:n=>`Gains ${n} Might at the start of each turn.`},
  rhy:{n:'Ley Line',c:'#e0b04a',d:n=>`Gains ${n} extra energy each turn.`},
+ mana:{n:'Mana',c:'#7fd6f5',d:n=>`Stored magic. Some spells spend all of it for extra power.`},
+ fle:{n:'Fletching',c:'#e0b04a',d:n=>`Arrows deal ${n} more damage.`},
+ coat:{n:'Toxic Coating',c:'#9bd65a',d:n=>`Attacks apply ${n} Poison.`},
+ qvr:{n:'Thousand Arrows',c:'#e0b04a',d:n=>`Adds ${n} Arrows to your hand each turn.`},
+ mfn:{n:'Mana Font',c:'#7fd6f5',d:n=>`Gains ${n} Mana each turn.`},
+ swd:{n:'Spell Ward',c:'#8fc8f0',d:n=>`Gains ${n} Block whenever it gains Mana.`},
+ amt:{n:'Arcane Mastery',c:'#7fd6f5',d:n=>`Spending Mana deals ${n} damage per Mana to all enemies.`},
  tmp:{n:'Temper',c:'#ff6b4a',d:n=>`Gains ${n} Might whenever you play a Skill.`},
 };
-const KW={Exposed:'takes 50% more attack damage.',Sapped:'deals 25% less attack damage.',Poison:'loses that much HP each turn, then it drops by 1.',Might:'adds to every attack.',Grit:'adds to Block from cards.',Barbed:'attackers take damage for each hit.',Exhaust:'removed for the rest of the fight.',Ethereal:'exhausted if still in hand when your turn ends.'};
+const KW={Mana:'stored magic. Some spells spend it all for extra power.',Arrow:'a free card that deals 3 damage, then is exhausted.',Arrows:'free cards that deal 3 damage each, then are exhausted.',Exposed:'takes 50% more attack damage.',Sapped:'deals 25% less attack damage.',Poison:'loses that much HP each turn, then it drops by 1.',Might:'adds to every attack.',Grit:'adds to Block from cards.',Barbed:'attackers take damage for each hit.',Exhaust:'removed for the rest of the fight.',Ethereal:'exhausted if still in hand when your turn ends.'};
 const fmt=s=>String(s).replace(/\[([A-Za-z]+)\]/g,'<b class="kw">$1</b>');
 const inB=()=>S.scr==='battle'&&S.b;
 function dm(base,mult=1){if(!inB())return base;const st=S.b.p.st;let v=base+(st.mgt||0)*mult;if(st.sap)v=Math.floor(v*.75);v=Math.max(0,v);return v===base?base:`<b class="${v>base?'up':'dn'}">${v}</b>`}
@@ -496,11 +526,66 @@ const CARDS={
  plague:{n:'Plague Aura',t:'pwr',c:1,r:'r',g:'cloud',d:u=>`Start of turn: apply ${u?3:2} [Poison] to ALL enemies.`,p:u=>buff(P(),'tox',u?3:2)},
  wrath:{n:'Avatar of Wrath',t:'pwr',c:3,r:'r',g:'crown',d:u=>`Start of turn: gain ${u?3:2} [Might].`,p:u=>buff(P(),'abf',u?3:2)},
  ley:{n:'Ley Line',t:'pwr',c:2,cu:1,r:'r',g:'star',d:u=>`Start of turn: gain 1 extra energy.`,p:u=>buff(P(),'rhy',1)},
+ shoot:{n:'Shoot',t:'atk',c:1,r:'start',tg:1,g:'bow',d:u=>`Deal ${dm(u?9:6)} damage.`,p:(u,t)=>atk(t,u?9:6)},
+ evade:{n:'Evade',t:'skl',c:1,r:'start',g:'feather',d:u=>`Gain ${bk(u?8:5)} Block.`,p:u=>block(u?8:5)},
+ volley:{n:'Volley',t:'skl',c:1,r:'start',g:'arrow',d:u=>`Add ${u?4:3} [Arrows] to your hand.`,p:u=>addToHand('arrow',u?4:3)},
+ arrow:{n:'Arrow',t:'atk',c:0,r:'tok',tg:1,x:1,g:'arrow',d:u=>`Deal ${dm(3+fle())} damage. [Exhaust].`,p:(u,t)=>atk(t,3+fle())},
+ nock:{n:'Nock',t:'skl',c:0,r:'c',g:'arrow',d:u=>`Add ${u?3:2} [Arrows] to your hand.`,p:u=>addToHand('arrow',u?3:2)},
+ pierce:{n:'Piercing Shot',t:'atk',c:1,r:'c',tg:1,g:'bow',d:u=>`Deal ${dm(u?11:8)} damage. Ignores Block.`,p:(u,t)=>pierceHit(t,pdmg(u?11:8,t))},
+ tumble:{n:'Tumble',t:'skl',c:1,r:'c',g:'feather',d:u=>`Gain ${bk(u?10:7)} Block. Add 1 [Arrow] to your hand.`,p:u=>{block(u?10:7);addToHand('arrow',1)}},
+ pin:{n:'Pinning Shot',t:'atk',c:1,r:'c',tg:1,g:'arrow',d:u=>`Deal ${dm(u?7:5)} damage. Apply ${u?3:2} [Exposed].`,p:(u,t)=>{atk(t,u?7:5);debuff(t,'exp',u?3:2)}},
+ scatter:{n:'Scatter Shot',t:'atk',c:1,r:'c',g:'bow',d:u=>`Deal ${dm(u?6:4)} damage and ${u?3:2} [Poison] to ALL enemies.`,p:u=>{atkAll(u?6:4);alive().forEach(f=>debuff(f,'psn',u?3:2))}},
+ rain:{n:'Rain of Arrows',t:'skl',c:2,r:'u',g:'arrow',d:u=>`Add ${u?7:5} [Arrows] to your hand.`,p:u=>addToHand('arrow',u?7:5)},
+ mark:{n:"Hunter's Mark",t:'skl',c:1,r:'u',tg:1,g:'eye',d:u=>`Apply ${u?4:3} [Exposed]. Draw 1 card.`,p:(u,t)=>{debuff(t,'exp',u?4:3);draw(1)}},
+ fletch:{n:'Fletching',t:'pwr',c:1,r:'u',g:'feather',d:u=>`[Arrows] deal ${u?3:2} more damage.`,p:u=>buff(P(),'fle',u?3:2)},
+ coat:{n:'Toxic Coating',t:'pwr',c:1,r:'u',g:'drop',d:u=>`Your attacks apply ${u?2:1} [Poison].`,p:u=>buff(P(),'coat',u?2:1)},
+ roll:{n:'Evasive Roll',t:'skl',c:1,r:'u',g:'feather',d:u=>`Gain ${bk(u?11:8)} Block. Draw 1 card.`,p:u=>{block(u?11:8);draw(1)}},
+ ambush:{n:'Ambush',t:'atk',c:0,r:'u',tg:1,x:1,g:'dagger',d:u=>`Deal ${dm(u?12:9)} damage. [Exhaust].`,p:(u,t)=>atk(t,u?12:9)},
+ barrage:{n:'Barrage',t:'atk',c:1,r:'u',tg:1,g:'arrow',d:u=>`Deal ${u?3:2} damage for each other card in your hand.`,p:(u,t)=>atk(t,(u?3:2)*S.b.hand.length)},
+ thousand:{n:'Thousand Arrows',t:'pwr',c:2,cu:1,r:'r',g:'bow',d:u=>`Start of turn: add 2 [Arrows] to your hand.`,p:u=>buff(P(),'qvr',2)},
+ lethal:{n:'Lethal Shot',t:'atk',c:2,r:'r',tg:1,g:'bow',d:u=>`Deal ${dm(u?20:16)} damage. Double if the target has [Poison].`,p:(u,t)=>{const two=t.st.psn>0;atk(t,(u?20:16)*(two?2:1))}},
+ spark:{n:'Spark',t:'atk',c:1,r:'start',tg:1,g:'bolt',d:u=>`Deal ${dm(u?9:6)} damage.`,p:(u,t)=>atk(t,u?9:6)},
+ ward:{n:'Ward',t:'skl',c:1,r:'start',g:'shield',d:u=>`Gain ${bk(u?8:5)} Block.`,p:u=>block(u?8:5)},
+ channel:{n:'Channel',t:'skl',c:1,r:'start',g:'orb',d:u=>`Gain ${u?3:2} [Mana]. Draw 1 card.`,p:u=>{gainMana(u?3:2);draw(1)}},
+ fireball:{n:'Fireball',t:'atk',c:2,r:'start',tg:1,g:'flame',d:u=>`Deal ${dm(u?11:8)} damage, +4 per [Mana]. Spends all Mana.`,p:(u,t)=>{const m=spendMana();atk(t,(u?11:8)+4*m)}},
+ frostbolt:{n:'Frostbolt',t:'atk',c:1,r:'c',tg:1,g:'snow',d:u=>`Deal ${dm(u?9:6)} damage. Apply ${u?2:1} [Sapped].`,p:(u,t)=>{atk(t,u?9:6);debuff(t,'sap',u?2:1)}},
+ manashield:{n:'Mana Shield',t:'skl',c:1,r:'c',g:'shield',d:u=>`Gain ${bk(u?9:6)} Block. Gain 1 [Mana].`,p:u=>{block(u?9:6);gainMana(1)}},
+ missiles:{n:'Arcane Missiles',t:'atk',c:1,r:'c',g:'star',d:u=>`Deal ${dm(3)} damage to a random enemy ${u?4:3} times.`,p:u=>{for(let n=0;n<(u?4:3);n++){const a=alive();if(!a.length)break;atk(pick(a),3)}}},
+ arcblast:{n:'Arcane Blast',t:'atk',c:1,r:'c',tg:1,g:'orb',d:u=>`Deal ${u?6:4} damage, +2 per [Mana] you have${inB()?` (${dm((u?6:4)+2*mana())})`:''}.`,p:(u,t)=>atk(t,(u?6:4)+2*mana())},
+ blink:{n:'Blink',t:'skl',c:0,r:'c',g:'star',d:u=>`Gain ${bk(u?6:4)} Block. Draw 1 card.`,p:u=>{block(u?6:4);draw(1)}},
+ meditate:{n:'Meditate',t:'skl',c:0,r:'c',g:'eye',d:u=>`Gain ${u?2:1} [Mana].`,p:u=>gainMana(u?2:1)},
+ chain:{n:'Chain Lightning',t:'atk',c:2,r:'u',g:'bolt',d:u=>`Deal ${dm(u?9:7)} to ALL enemies, +3 per [Mana]. Spends all Mana.`,p:u=>{const m=spendMana();atkAll((u?9:7)+3*m)}},
+ intellect:{n:'Arcane Intellect',t:'skl',c:1,r:'u',g:'scroll',d:u=>`Draw ${u?3:2} cards. Gain 1 [Mana].`,p:u=>{draw(u?3:2);gainMana(1)}},
+ nova:{n:'Frost Nova',t:'skl',c:1,r:'u',g:'snow',d:u=>`Gain ${bk(u?7:4)} Block. ALL enemies get 1 [Sapped], 1 [Exposed].`,p:u=>{block(u?7:4);alive().forEach(f=>{debuff(f,'sap',1);debuff(f,'exp',1)})}},
+ font:{n:'Mana Font',t:'pwr',c:1,r:'u',g:'orb',d:u=>`Start of turn: gain ${u?2:1} [Mana].`,p:u=>buff(P(),'mfn',u?2:1)},
+ spellward:{n:'Spell Ward',t:'pwr',c:1,r:'u',g:'shield',d:u=>`Whenever you gain [Mana], gain ${u?3:2} Block.`,p:u=>buff(P(),'swd',u?3:2)},
+ evocation:{n:'Evocation',t:'skl',c:1,cu:0,r:'u',x:1,g:'swirl',d:u=>`Double your [Mana]. [Exhaust].`,p:u=>{const m=mana();if(m)gainMana(m)}},
+ lbolt:{n:'Lightning Bolt',t:'atk',c:1,r:'u',g:'bolt',d:u=>`Deal ${dm(u?13:10)} damage to a random enemy.`,p:u=>{const a=alive();if(a.length)atk(pick(a),u?13:10)}},
+ meteor:{n:'Meteor',t:'atk',c:3,r:'r',g:'meteor',d:u=>`Deal ${dm(u?26:20)} to ALL enemies, +4 per [Mana]. Spends all Mana.`,p:u=>{const m=spendMana();atkAll((u?26:20)+4*m)}},
+ timewarp:{n:'Time Warp',t:'skl',c:1,r:'r',x:1,g:'hourglass',d:u=>`Gain 2 energy. Draw ${u?3:2} cards. [Exhaust].`,p:u=>{S.b.e+=2;draw(u?3:2)}},
+ mastery:{n:'Arcane Mastery',t:'pwr',c:1,r:'r',g:'crown',d:u=>`Spending [Mana] deals ${u?3:2} damage per Mana to ALL enemies.`,p:u=>buff(P(),'amt',u?3:2)},
  dread:{n:'Dread',t:'sts',c:-1,r:'s',eth:1,g:'skull',d:u=>`Unplayable. [Ethereal].`},
  rubble:{n:'Rubble',t:'sts',c:1,r:'s',x:1,g:'rock',d:u=>`Does nothing. [Exhaust].`,p:u=>{}},
  haunt:{n:'Haunted',t:'cur',c:-1,r:'s',g:'skull',d:u=>`Unplayable. End of turn: lose 1 HP.`},
 };
 
+const WHO={k:'slash guard sunder twincut sweep jab hamstring greatsword raise parry flurry storm slam exploit bulwark cry fire stoneskin thorns discipline slayer vampiric tempest fortress wrath',
+ r:'shoot evade volley arrow nock pierce tumble pin scatter venomblade vial smoke miasma rain mark fletch coat roll ambush barrage virulence plague thousand lethal',
+ m:'spark ward channel fireball frostbolt manashield missiles arcblast blink meditate chain intellect nova font spellward evocation lbolt meteor timewarp mastery',
+ n:'scout quicken herb ley dread rubble haunt'};
+for(const w in WHO)WHO[w].split(' ').forEach(id=>{CARDS[id].who=w});
+const CHARS={
+ knight:{n:'The Knight',short:'the Knight',hp:70,relic:'flask',sig:'sunder',deck:[['slash',5],['guard',4],['sunder',1]],tag:'Might and Block',blurb:'A sworn blade in heavy plate. Builds Might, shelters behind Block and lands crushing blows.'},
+ ranger:{n:'The Ranger',short:'the Ranger',hp:62,relic:'quiver',sig:'volley',deck:[['shoot',5],['evade',4],['volley',1]],tag:'Arrows and Poison',blurb:'A hooded hunter of the Thornwood. Looses volleys of free Arrows and wears foes down with Poison.'},
+ sorceress:{n:'The Sorceress',short:'the Sorceress',hp:58,relic:'moonstone',sig:'fireball',deck:[['spark',4],['ward',4],['channel',1],['fireball',1]],tag:'Mana and spells',blurb:'A scholar of the old arts. Stores up Mana, then spends it all on devastating spells.'},
+};
+const CW={knight:'k',ranger:'r',sorceress:'m'};
+const mana=()=>inB()?(S.b.p.st.mana||0):0;
+const fle=()=>inB()?(S.b.p.st.fle||0):0;
+function gainMana(n){const st=S.b.p.st;st.mana=(st.mana||0)+n;fx('p','+'+n+' Mana','buf');if(st.swd)block(st.swd)}
+function spendMana(){const st=S.b.p.st,m=st.mana||0;if(!m)return 0;delete st.mana;fx('p','-'+m+' Mana','sts');if(st.amt)alive().forEach(f=>hurtFoe(f,st.amt*m,false));return m}
+function addToHand(id,n){const b=S.b;for(let i=0;i<n;i++){const c=mk(id);if(b.hand.length<10)b.hand.push(c);else b.disc.push(c)}fx('p',`+${n} ${CARDS[id].n}${n>1?'s':''}`,'buf')}
+function pierceHit(t,v){if(!t||t.hp<=0)return;const u=Math.min(t.hp,v);t.hp-=u;S.stats.dmg+=u;fx(t,'-'+v,'dmg');shake(t);afterFoe(t);if(t.st.brb)hurtP(t.st.brb);if(S.b.p.st.coat&&t.hp>0)debuff(t,'psn',S.b.p.st.coat)}
 const MV={
  gore:{nm:'Gore',d:11},bristle:{nm:'Bristle',blk:6,buf:{mgt:3}},trample:{nm:'Trample',d:7,blk:5},
  stab:{nm:'Stab',d:7},flurry:{nm:'Flurry',d:4,n:2},jeer:{nm:'Jeer',blk:5,dbf:{sap:2}},
@@ -532,6 +617,8 @@ const zoneOf=r=>r==null?0:r<4?0:r<9?1:r<13?2:3;
 
 const RELICS={
  flask:{n:"Traveler's Flask",d:'At the end of each fight, heal 6 HP.'},
+ quiver:{n:"Hunter's Quiver",d:'At the start of each fight, add 2 Arrows to your hand.'},
+ moonstone:{n:'Moonstone',d:'Start each fight with 2 Mana.'},
  ring:{n:'Ember Ring',d:'Start each fight with 1 Might.'},
  ward:{n:'Ward Stone',d:'Start each fight with 10 Block.'},
  clover:{n:'Four-leaf Clover',d:'Draw 2 extra cards on your first turn.'},
@@ -548,6 +635,8 @@ const RELICS={
  bedroll:{n:'Bedroll',d:'Resting at a campfire heals 15 more HP.'},
 };
 const RICON={
+ quiver:'<path d="M8 5h8l-1.5 16h-5z" fill="#8a5a2c" stroke="#1a120b" stroke-width="1.2"/><path d="M9 9h6" stroke="#5a3d22" stroke-width="2"/><path d="M10 5 8.5 2M12 5V1.5M14 5l1.5-3" stroke="#e0dccf" stroke-width="1.6"/><g fill="#d84a3a"><circle cx="8.5" cy="2.2" r="1.3"/><circle cx="12" cy="1.7" r="1.3"/><circle cx="15.5" cy="2.2" r="1.3"/></g>',
+ moonstone:'<circle cx="12" cy="12" r="9.5" fill="#22336e" stroke="#e0b04a" stroke-width="1.6"/><path d="M14 5.5a7 7 0 1 0 4 11.5 6 6 0 0 1-4-11.5z" fill="#cfe9ff"/>',
  flask:'<path d="M9 3h6v4l4 6v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-6l4-6z" fill="#8a5a2c"/><path d="M5.5 14h13v5a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2z" fill="#d9433f"/><rect x="9" y="2" width="6" height="3" rx="1" fill="#e0b04a"/>',
  ring:'<circle cx="12" cy="14" r="6.5" fill="none" stroke="#e0b04a" stroke-width="3"/><path d="M12 2c2 3 3 4 3 6a3 3 0 0 1-6 0c0-2 1-3 3-6z" fill="#ff7a3a"/>',
  ward:'<path d="M12 2l8 5v10l-8 5-8-5V7z" fill="#6c7a86"/><path d="M12 7v10M8 10l4 2 4-2" stroke="#8fe0ff" stroke-width="2" fill="none"/>',
@@ -603,6 +692,8 @@ const EVART={
 };
 
 const SP={
+ ranger:()=>`<svg viewBox="0 0 120 120"><ellipse cx="56" cy="114" rx="34" ry="5" fill="#000" opacity=".32"/><path class="o" d="M46 30C34 44 28 76 26 108l26 2c-2-24 0-52 8-74z" fill="#2f5d3a"/><path d="M38 56c-4 16-6 32-6 50M46 50c-2 16-3 34-2 56" stroke="#234a2d" stroke-width="2" fill="none"/><path d="M33 38l-3-9M38 36l-1-10M43 35l1-9" stroke="#1a120b" stroke-width="2" stroke-linecap="round"/><g fill="#d84a3a" class="o1"><path d="M27 29l3 6 3-6-3-3z"/><path d="M34 26l3 6 3-6-3-3z"/><path d="M41 26l3 6 3-6-3-3z"/></g><path class="o" d="M31 41l11-5 11 30-11 5z" fill="#8a5a2c"/><path d="M33 46l10-4" stroke="#5a3d22" stroke-width="2"/><rect class="o" x="44" y="78" width="10" height="26" rx="4" fill="#4f3d28"/><rect class="o" x="57" y="78" width="10" height="26" rx="4" fill="#6b5338"/><path class="o" d="M41 100h14v11H41z" fill="#3b2b1a"/><path class="o" d="M56 100h13l5 6v5H56z" fill="#4a3624"/><path d="M42 102h12M57 102h11" stroke="#8a6a44" stroke-width="2"/><path class="o" d="M42 50c0-6 6-10 13-10s13 4 13 10v30l-4 6H46l-4-6z" fill="#6b4a2c"/><path d="M43 50c0-5 5-9 12-9v44h-9l-3-5z" fill="#5a3d22"/><path d="M51 44h9v28h-9z" fill="#3f7a4a"/><rect class="o" x="41" y="72" width="28" height="5" rx="2" fill="#3b2b1a"/><rect class="o1" x="52" y="71.5" width="6" height="6" rx="1" fill="#c9a77a"/><path class="o" d="M50 50c6 2 12 4 16 6l-1 5c-5-1-11-3-16-6z" fill="#2f5d3a"/><path class="o" d="M43 22c-6 2-10 8-10 15 4-2 7-3 10-3z" fill="#2f5d3a"/><path class="o" d="M42 34c0-14 6-22 14-22s14 8 14 22c0 6-2 10-4 12H46c-2-2-4-6-4-12z" fill="#3a6b45"/><path d="M58 26c6 0 10 4 10 10s-3 9-8 9h-6c2-4 2-12 4-19z" fill="#e3b48c"/><path d="M55 25c4-2 10-2 13 3-5 1-9 0-13-3z" fill="#22392a" opacity=".75"/><path d="M62 33h3.5" stroke="#1a120b" stroke-width="2" stroke-linecap="round"/><path d="M63 40h3" stroke="#a8705a" stroke-width="1.6" stroke-linecap="round"/><path d="M58 14c6 2 10 8 11 16" stroke="#5f9a6a" stroke-width="2" fill="none" stroke-linecap="round"/><path class="o" d="M47 44h21l-2 6H50z" fill="#8e2a26"/><path d="M90 16C108 34 108 82 90 100" stroke="#1a120b" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M90 16C108 34 108 82 90 100" stroke="#8a5a2c" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M92 20c10 12 13 26 13 38" stroke="#b07a46" stroke-width="1.4" fill="none"/><path d="M90 16 66 57 90 100" stroke="#efe8d6" stroke-width="1.2" fill="none"/><path d="M64 57h46" stroke="#1a120b" stroke-width="4"/><path d="M64 57h46" stroke="#7a5230" stroke-width="2"/><path class="o1" d="M109 53.5l8 3.5-8 3.5z" fill="#d6dde2"/><path d="M65 57l-5-4M65 57l-5 4" stroke="#d84a3a" stroke-width="2.4" stroke-linecap="round"/><path class="o" d="M62 47l38 7a4 4 0 0 1-1 8l-38-5z" fill="#3a6b45"/><path d="M103.5 52v12" stroke="#1a120b" stroke-width="6.5" stroke-linecap="round"/><path d="M103.5 52v12" stroke="#3b2b1a" stroke-width="4" stroke-linecap="round"/><circle class="o" cx="102" cy="58" r="4.5" fill="#e3b48c"/><circle class="o" cx="66" cy="58" r="4" fill="#e3b48c"/></svg>`,
+ sorceress:()=>`<svg viewBox="0 0 120 120"><ellipse cx="56" cy="114" rx="36" ry="5" fill="#000" opacity=".32"/><path class="o" d="M45 28c-9 10-12 30-8 48 4-4 9-6 13-6l2-40z" fill="#d9dde6"/><path class="o" d="M42 46c0-6 6-10 13-10s13 4 13 10l9 62H33z" fill="#2c3f86"/><path d="M43 46c0-5 5-9 12-9l-6 70H34z" fill="#22336e"/><path d="M68 48l8 58" stroke="#5a72c8" stroke-width="2" fill="none"/><path d="M56 46l2 62" stroke="#e7b84f" stroke-width="3"/><path d="M34 106h42" stroke="#e7b84f" stroke-width="3"/><path class="o1" d="M42 66h27l1 5H41z" fill="#8e2a26"/><g fill="#e7b84f"><path d="M47 84l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z"/><path d="M65 94l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/><path d="M62 78l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></g><path d="M86 24v86" stroke="#1a120b" stroke-width="6.5" stroke-linecap="round"/><path d="M86 24v86" stroke="#7a5230" stroke-width="3.4" stroke-linecap="round"/><path d="M80 24c0-6 2.5-10 6-10s6 4 6 10" stroke="#1a120b" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M80 24c0-6 2.5-10 6-10s6 4 6 10" stroke="#e7b84f" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="86" cy="15" r="13" fill="#7fe0ff" opacity=".18"/><circle cx="86" cy="15" r="8" fill="#7fe0ff" opacity=".28"/><path class="o1" d="M86 6l5 9-5 9-5-9z" fill="#9fe9ff"/><path d="M84 10l2-3" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><g fill="#dff8ff"><path d="M100 10l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z"/><path d="M74 4l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/><path d="M104 30l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></g><path class="o" d="M64 48l18 9a4 4 0 0 1-3 7l-19-8z" fill="#2c3f86"/><path class="o" d="M74 54l9 3-2 11-10-4z" fill="#3a52a8"/><circle class="o" cx="85" cy="62" r="4" fill="#f0c9a6"/><circle class="o" cx="56" cy="31" r="10" fill="#f0c9a6"/><path d="M50 37c3 3 8 4 12 2" stroke="#d9a888" stroke-width="2" fill="none" stroke-linecap="round"/><path class="o" d="M46 30c0-8 5-12 11-12 5 0 9 3 10 7-6 0-12 1-16 7-2-1-4-1-5-2z" fill="#e6e9f0"/><circle cx="61.5" cy="31" r="1.6" fill="#1a120b"/><ellipse cx="62" cy="35" rx="2.2" ry="1.2" fill="#f2a2a0" opacity=".7"/><path class="o" d="M42 20c2-8 6-14 11-18 4-2 10 0 14 4-6 0-8 4-8 8l2 7z" fill="#2c3f86"/><path d="M53 4c3 0 7 1 10 3" stroke="#5a72c8" stroke-width="2" fill="none" stroke-linecap="round"/><path class="o" d="M33 23c8-5 37-7 48-1-8 4-40 5-48 1z" fill="#22336e"/><path d="M44 18.5c6 1.5 14 1.5 20 0" stroke="#e7b84f" stroke-width="3"/><path d="M58 10l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z" fill="#e7b84f"/></svg>`,
  knight:()=>`<svg viewBox="0 0 120 120"><ellipse cx="56" cy="114" rx="36" ry="5" fill="#000" opacity=".32"/><path class="o" d="M45 44C31 58 22 84 17 108l24 2c0-17 5-40 14-60z" fill="#7e2320"/><path d="M36 64c-5 14-8 28-8 44M44 60c-3 14-4 30-3 48" stroke="#5c1715" stroke-width="2" fill="none"/><path class="o" d="M17 47h29v21c0 14-9 22-14.5 25C26 90 17 82 17 68z" fill="#2c5a92"/><path d="M18 48h13.5v44C26 89 18 81 18 68z" fill="#234a7a"/><path d="M21 51h21v17c0 10-6 16-10.5 19C28 84 21 78 21 68z" fill="none" stroke="#e7b84f" stroke-width="2"/><path d="M31.5 53v31M23 64h17" stroke="#e7b84f" stroke-width="3.2"/><path d="M20 49h24" stroke="#8fb7e6" stroke-width="1.5"/><rect class="o" x="41" y="78" width="11" height="26" rx="4" fill="#6f7a84"/><rect class="o" x="55" y="78" width="12" height="26" rx="4" fill="#a3aeb7"/><circle class="o" cx="61" cy="88" r="4" fill="#c3ccd3"/><path class="o" d="M37 103h15v8H37z" fill="#3d2f22"/><path class="o" d="M54 103h14l6 4v4H54z" fill="#4b3a2a"/><path class="o" d="M38 50c0-7 7-11 16-11s17 4 17 11v28H38z" fill="#b3bdc5"/><path d="M39 50c0-6 6-10 15-10v37H39z" fill="#8e98a2"/><path d="M64 45c3 2 5 6 5 10" stroke="#eef3f6" stroke-width="2.2" fill="none" stroke-linecap="round"/><path class="o" d="M46 47h17v34l-8.5 6-8.5-6z" fill="#b3312a"/><path d="M47 48h7.5v38l-7.5-5.5z" fill="#8f2620"/><path class="o1" d="M54.5 54l4.5 8-4.5 9-4.5-9z" fill="#e7b84f"/><rect class="o" x="37" y="75" width="35" height="6" rx="2" fill="#4b3a2a"/><rect class="o1" x="51" y="74.5" width="7" height="7" rx="1.5" fill="#e7b84f"/><path class="o" d="M62 44c7-4 15-2 17 5-6 0-11 2-15 6z" fill="#c3ccd3"/><path class="o" d="M42 32c0-13 6-21 14-21s14 8 14 21v11H42z" fill="#c3ccd3"/><path d="M43 32c0-12 6-20 13-20v30H43z" fill="#9ea9b3"/><path d="M43 41h26" stroke="#e7b84f" stroke-width="3"/><path d="M57 27h13" stroke="#141a1f" stroke-width="3.6" stroke-linecap="round"/><g fill="#2a3036"><circle cx="63" cy="34.5" r="1"/><circle cx="66.5" cy="34.5" r="1"/><circle cx="63" cy="37.5" r="1"/><circle cx="66.5" cy="37.5" r="1"/></g><path d="M60 13c5 2 8 7 9 13" stroke="#eef3f6" stroke-width="2" fill="none" stroke-linecap="round"/><path class="o" d="M55 12c-6-8-18-9-27-1 4 0 7 1 9 3-5 0-9 2-11 6 8-2 16 0 23 5 2-5 4-9 6-13z" fill="#d6463a"/><path d="M50 11c-6-4-14-3-19 1" stroke="#ff8a72" stroke-width="2" fill="none" stroke-linecap="round"/><path class="o" d="M62 47l20 2.5a4.5 4.5 0 0 1-1 9L61 56z" fill="#a3aeb7"/><path class="o" d="M86 47 111 12l5 3.5-24 37z" fill="#e3eaee"/><path d="M90 47 112.5 14.5" stroke="#9fb0ba" stroke-width="1.4"/><path d="M78.5 42.5l15.5 11" stroke="#1a120b" stroke-width="6.5" stroke-linecap="round"/><path d="M78.5 42.5l15.5 11" stroke="#e7b84f" stroke-width="3.5" stroke-linecap="round"/><circle class="o" cx="84.5" cy="53.5" r="5.5" fill="#6d777f"/><circle class="o" cx="80" cy="61" r="3.2" fill="#e7b84f"/></svg>`,
  boar:()=>`<svg viewBox="0 0 120 120"><ellipse cx="62" cy="113" rx="48" ry="6" fill="#000" opacity=".32"/><path d="M106 62c7-3 10 4 5 7" stroke="#3a2618" stroke-width="3" fill="none" stroke-linecap="round"/><g class="o" fill="#3a2618"><path d="M46 88h9v18h-9z"/><path d="M92 84h9v22h-9z"/></g><g fill="#1f1510"><rect x="45" y="104" width="11" height="5" rx="1.5"/><rect x="91" y="104" width="11" height="5" rx="1.5"/></g><path class="o" d="M24 70c0-22 20-34 46-34s40 12 40 32-16 24-42 24S24 90 24 70z" fill="#6e4a33"/><path d="M26 78c6 10 22 14 42 14s34-4 40-14c-8 4-22 6-40 6s-34-2-42-6z" fill="#54382a"/><path d="M58 54q4 3 8 2M74 60q4 3 8 2M56 68q4 3 8 2M84 48q4 3 8 2M88 66q4 3 7 2M70 74q4 3 7 2" stroke="#4f3424" stroke-width="2" fill="none" stroke-linecap="round"/><path class="o" d="M38 44l3-12 5 9 3-13 5 11 4-12 5 11 5-11 4 11 6-9 3 10z" fill="#2e1e14"/><path d="M54 40c14-3 28-2 40 4" stroke="#b08a68" stroke-width="2.5" fill="none" stroke-linecap="round"/><g class="o" fill="#4a3222"><path d="M30 86h10v20H30z"/><path d="M78 88h10v18H78z"/></g><g fill="#1f1510"><rect x="29" y="104" width="12" height="5" rx="1.5"/><rect x="77" y="104" width="12" height="5" rx="1.5"/></g><path class="o" d="M36 52c-12 0-26 10-30 22-1 6 4 10 10 10h18c10 0 14-8 12-18-1-8-4-14-10-14z" fill="#7b553b"/><path d="M8 79c2 3 5 5 9 5h17c6 0 10-3 11-8-8 4-24 6-37 3z" fill="#5e3f2c"/><path class="o" d="M38 52l7-15 7 13z" fill="#5e3f2c"/><path d="M41 49.5l4-8 3 7z" fill="#c9907a"/><ellipse class="o" cx="8" cy="78" rx="6" ry="7.5" fill="#d29a84"/><circle cx="6.5" cy="75.5" r="1.4" fill="#3e2a1e"/><circle cx="6.5" cy="80.5" r="1.4" fill="#3e2a1e"/><path class="o" d="M19 86c-8 0-12-8-9-15 2 4 6 7 12 8z" fill="#f6eedb"/><circle class="o1" cx="26" cy="63" r="3.4" fill="#ffb347"/><circle cx="25.5" cy="63" r="1.4" fill="#111"/><path d="M19 58l11 3" stroke="#1a120b" stroke-width="3" stroke-linecap="round"/><g fill="#e8f0ee" opacity=".45"><circle cx="-2" cy="72" r="3"/><circle cx="-6" cy="66" r="2"/></g></svg>`,
  goblin:()=>`<svg viewBox="0 0 120 120"><ellipse cx="60" cy="112" rx="32" ry="5" fill="#000" opacity=".3"/><rect class="o" x="49" y="86" width="8" height="18" rx="3" fill="#5d7a30"/><rect class="o" x="63" y="86" width="8" height="18" rx="3" fill="#6f8a3a"/><path class="o" d="M57 103c-6-1-12 1-14 6h14z" fill="#6f8a3a"/><path class="o" d="M71 103c-6-1-12 1-14 6h14z" fill="#7d9a42"/><path class="o" d="M74 60c8 3 13 10 13 20h-6c0-7-3-12-9-15z" fill="#5d7a30"/><circle class="o" cx="84" cy="82" r="4" fill="#6f8a3a"/><path class="o" d="M42 62c0-8 8-13 18-13s18 5 18 13v26l-4 5-4-5-4 6-4-6-4 6-4-6-4 6-4-6-4 5z" fill="#6d4a2b"/><path d="M43 62c0-7 7-12 16-12-6 3-8 8-8 13v29l-1 1-3-5-4 5z" fill="#563a22"/><path d="M42 74h36" stroke="#c9a77a" stroke-width="3"/><rect class="o" x="64" y="75" width="9" height="9" rx="2" fill="#8a5a2c"/><path class="o" d="M46 62c-8 2-15 8-18 15l5 3c3-6 8-10 14-12z" fill="#6f8a3a"/><path class="o1" d="M28 75 12 88l3 3.5 16-12z" fill="#dfe6ea"/><path d="M27 77 14 88" stroke="#fff" stroke-width="1"/><path d="M26 71l7 8" stroke="#1a120b" stroke-width="5.5" stroke-linecap="round"/><path d="M26 71l7 8" stroke="#7a5230" stroke-width="3" stroke-linecap="round"/><circle class="o" cx="31" cy="77" r="4.5" fill="#7d9a42"/><path class="o" d="M46 36 18 24l7 8-5 2 22 10z" fill="#7d9a42"/><path d="M40 37 26 30l14 9z" fill="#c98a7a"/><path class="o" d="M70 36l23-14-4 8 4 1-19 11z" fill="#6f8a3a"/><ellipse class="o" cx="58" cy="40" rx="16" ry="14" fill="#7d9a42"/><path d="M43 44c2 7 8 10 15 10 5 0 9-2 12-5-8 3-19 2-27-5z" fill="#5f7a30"/><path class="o" d="M41 38c0-14 8-22 17-22s17 8 17 22c-4-6-10-9-17-9s-13 3-17 9z" fill="#4d3a26"/><path d="M58 18c7 1 12 6 15 14" stroke="#6d5438" stroke-width="2" fill="none" stroke-linecap="round"/><path class="o" d="M44 41l-11 3 11 4z" fill="#6f8a3a"/><circle class="o1" cx="50" cy="38" r="3.8" fill="#ffd34d"/><ellipse cx="50" cy="38" rx="1" ry="2.4" fill="#111"/><circle class="o1" cx="63" cy="38" r="3.8" fill="#ffd34d"/><ellipse cx="63" cy="38" rx="1" ry="2.4" fill="#111"/><path d="M45 33l8 2.5M68 33l-7 2.5" stroke="#1a120b" stroke-width="2.2" stroke-linecap="round"/><path class="o1" d="M47 47q9 8 18 0q-9 3-18 0z" fill="#3a1a12"/><path d="M50 47.6l1.6 3 1.6-2.6zM60 48l1.5 2.8 1.5-3z" fill="#fff"/></svg>`,
@@ -619,7 +710,7 @@ const SP={
 
 const has=id=>S.relics&&S.relics.includes(id);
 const mk=(id,u=0)=>({id,u,k:S.uid++});
-const ids=r=>Object.keys(CARDS).filter(id=>CARDS[id].r===r);
+const ids=r=>Object.keys(CARDS).filter(id=>CARDS[id].r===r&&(CARDS[id].who==='n'||CARDS[id].who===CW[S.char||'knight']));
 const upg=()=>S.deck.filter(c=>!c.u&&!['sts','cur'].includes(CARDS[c.id].t));
 const P=()=>S.b.p;
 const alive=()=>S.b.foes.filter(f=>f.hp>0);
@@ -640,7 +731,7 @@ function fdmg(f,base){let v=base+(f.st.mgt||0);if(f.st.sap)v=Math.floor(v*.75);i
 function atk(t,base,times=1,mult=1){let un=0;for(let n=0;n<times;n++){if(!t||t.hp<=0)break;un+=hurtFoe(t,pdmg(base,t,mult),true)}return un}
 function atkAll(base,times=1){let un=0;for(let n=0;n<times;n++)alive().forEach(f=>{un+=hurtFoe(f,pdmg(base,f),true)});return un}
 function afterFoe(f){if(f.hp<=0&&!f.dead){f.dead=1;S.stats.kills++;fx(f,'Slain','sts')}else if(f.k==='wyrm'&&!f.ph2&&f.hp>0&&f.hp<=f.mhp/2){f.ph2=1;f.i={...MV.fury,key:'fury'};msg('The Cinderwyrm’s scales begin to glow...')}}
-function hurtFoe(f,v,isAtk){const b=Math.min(f.blk,v);f.blk-=b;const u=v-b;f.hp=Math.max(0,f.hp-u);S.stats.dmg+=u;fx(f,u?'-'+u:'Blocked',u?'dmg':'blk');shake(f);afterFoe(f);if(isAtk&&f.st.brb)hurtP(f.st.brb);return u}
+function hurtFoe(f,v,isAtk){const b=Math.min(f.blk,v);f.blk-=b;const u=v-b;f.hp=Math.max(0,f.hp-u);S.stats.dmg+=u;fx(f,u?'-'+u:'Blocked',u?'dmg':'blk');shake(f);afterFoe(f);if(isAtk&&S.b.p.st.coat&&f.hp>0)debuff(f,'psn',S.b.p.st.coat);if(isAtk&&f.st.brb)hurtP(f.st.brb);return u}
 function loseFoe(f,n){f.hp=Math.max(0,f.hp-n);S.stats.dmg+=n;fx(f,'-'+n,'dmg');afterFoe(f)}
 function hurtP(v,src){const p=S.b.p;const b=Math.min(p.blk,v);p.blk-=b;const u=v-b;S.hp=Math.max(0,S.hp-u);fx('p',u?'-'+u:'Blocked',u?'dmg':'blk');if(u)shake('p');if(src&&p.st.brb&&src.hp>0)hurtFoe(src,p.st.brb,false);return u}
 function loseP(n){S.hp=Math.max(0,S.hp-n);fx('p','-'+n,'dmg')}
@@ -652,13 +743,14 @@ function heal(n){const h=S.hp;S.hp=Math.min(S.mhp,S.hp+n);if(inB()&&S.hp>h)fx('p
 function healOut(n){S.hp=Math.min(S.mhp,S.hp+n)}
 function loseOut(n){S.hp=Math.max(1,S.hp-n)}
 function gainRelic(id){if(!id)return;S.relics.push(id);if(id==='heart'){S.mhp+=10;S.hp+=10}}
-function randRelic(ex=[]){const pool=Object.keys(RELICS).filter(k=>k!=='flask'&&!has(k)&&!ex.includes(k));return pool.length?pick(pool):null}
+function randRelic(ex=[]){const pool=Object.keys(RELICS).filter(k=>!['flask','quiver','moonstone'].includes(k)&&!has(k)&&!ex.includes(k));return pool.length?pick(pool):null}
 function rollRarity(kind){const x=Math.random()*100;const[r,u]=kind==='elite'?[12,50]:kind==='shop'?[10,45]:[6,40];return x<r?'r':x<u?'u':'c'}
 function cardChoices(kind,n=3,filter){const out=[];let g=0;while(out.length<n&&g++<300){const r=rollRarity(kind);const pool=ids(r).filter(id=>!filter||filter(CARDS[id]));const id=pool.length?pick(pool):null;if(id&&!out.includes(id))out.push(id)}return out}
 
-function newRun(){
- S={scr:'map',hp:70,mhp:70,gold:99,deck:[],relics:['flask'],map:genMap(),pos:null,floor:0,path:[],b:null,rw:null,shop:null,ev:null,restRes:null,stats:{kills:0,dmg:0,played:0,elites:0},uid:1,rmCost:75,fights:0,lastEnc:'',evSeen:[]};
- ['slash','slash','slash','slash','slash','guard','guard','guard','guard','sunder'].forEach(id=>S.deck.push(mk(id)));
+function newRun(ch='knight'){
+ const C=CHARS[ch]||CHARS.knight;
+ S={scr:'map',char:CHARS[ch]?ch:'knight',hp:C.hp,mhp:C.hp,gold:99,deck:[],relics:[C.relic],map:genMap(),pos:null,floor:0,path:[],b:null,rw:null,shop:null,ev:null,restRes:null,stats:{kills:0,dmg:0,played:0,elites:0},uid:1,rmCost:75,fights:0,lastEnc:'',evSeen:[]};
+ C.deck.forEach(([id,n])=>{for(let i=0;i<n;i++)S.deck.push(mk(id))});
  render();
 }
 function genMap(){
@@ -694,6 +786,7 @@ function startCombat(enc,kind){
  if(has('ward'))S.b.p.blk=10;
  if(has('doll'))foes.forEach(f=>f.st.exp=1);
  if(has('snare'))foes.forEach(f=>f.st.sap=1);
+ if(has('moonstone'))S.b.p.st.mana=2;
  foes.forEach(f=>f.i=roll(f));
  S.scr='battle';S.lastFoe=enc[0];FX=[];startTurn();
 }
@@ -704,7 +797,10 @@ function startTurn(){
  b.e=b.me+(st.rhy||0)+(b.turn===1&&has('lantern')?1:0);
  if(st.abf)buff(P(),'mgt',st.abf);
  if(st.tox)alive().forEach(f=>debuff(f,'psn',st.tox));
+ if(st.mfn)gainMana(st.mfn);
  draw(5+(b.turn===1&&has('clover')?2:0));
+ if(b.turn===1&&has('quiver'))addToHand('arrow',2);
+ if(st.qvr)addToHand('arrow',st.qvr);
  if(checkEnd()){render();return}
  render();
 }
@@ -774,7 +870,7 @@ function win(){
 }
 function lose(){if(S.scr!=='battle')return;S.scr='over';record(false);clearSave();render()}
 function record(won){try{const b=JSON.parse(localStorage.getItem(BEST)||'{"floor":0,"wins":0}');b.floor=Math.max(b.floor,S.floor);if(won)b.wins++;localStorage.setItem(BEST,JSON.stringify(b))}catch(e){}}
-function save(){if(['title','over','win'].includes(S.scr))return;try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}}
+function save(){if(['title','pick','over','win'].includes(S.scr))return;try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}}
 function clearSave(){try{localStorage.removeItem(SAVE)}catch(e){}}
 function genShop(){
  const price=id=>{const r=CARDS[id].r;const b=r==='r'?150:r==='u'?75:50;return Math.round(b*(.9+Math.random()*.2))};
@@ -787,7 +883,7 @@ const view=(html,name)=>{const v=$('#view');v.dataset.s=name;v.innerHTML=html};
 function shell(name,html){const v=$('#view');if(v.dataset.s!==name){v.dataset.s=name;v.innerHTML=html;return true}return false}
 function relicHTML(id){const r=RELICS[id];return `<span class="relic" data-tip="${esc(r.n+': '+r.d)}"><svg viewBox="0 0 24 24">${RICON[id]}</svg></span>`}
 function cardHTML(c,o={}){const d=CARDS[c.id];const cs=costOf(c);const dtxt=d.d(c.u);const ty={atk:'Attack',skl:'Skill',pwr:'Power',sts:'Status',cur:'Curse'}[d.t];
- return `<div class="card t-${d.t} r-${d.r}${c.u?' upg':''}${o.cls||''}"${o.a?` data-a="${o.a}" data-v="${o.v}" role="button" tabindex="0"`:''} aria-label="${esc(d.n)}${c.u?'+':''}">${d.c===-1?'':`<span class="cost">${cs}</span>`}<span class="nm">${d.n}${c.u?'+':''}</span><span class="art"><svg viewBox="0 0 24 24"><use class="gs" href="#g-${d.g}"/><use href="#g-${d.g}"/></svg><span class="ty">${ty}</span></span><span class="ds${dtxt.replace(/<[^>]+>|\[|\]/g,'').length>44?' l':''}">${fmt(dtxt)}</span></div>`}
+ return `<div class="card t-${d.t} r-${d.r}${c.u?' upg':''}${o.cls||''}"${o.a?` data-a="${o.a}" data-v="${o.v}" role="button" tabindex="0"`:''} aria-label="${esc(d.n)}${c.u?'+':''}">${d.c===-1?'':`<span class="cost">${cs}</span>`}<span class="nm">${d.n}${c.u?'+':''}</span><span class="art"><svg viewBox="0 0 24 24"><use class="gs" href="#g-${d.g}"/><use href="#g-${d.g}"/></svg><span class="ty">${ty}</span></span><span class="ds${dtxt.replace(/<[^>]+>|\[|\]/g,'').length>38?' l':''}">${fmt(dtxt)}</span></div>`}
 function barHTML(hp,mhp,blk){return `<div class="bar${blk?' has-b':''}"><i style="width:${Math.max(0,hp/mhp*100)}%"></i><span>${hp}/${mhp}</span>${blk?`<b class="blk" data-tip="Block: soaks up damage until its next turn.">${blk}</b>`:''}</div>`}
 function stsHTML(st){return `<div class="sts">${Object.entries(st).filter(([,v])=>v).map(([k,v])=>`<span class="pill" style="--pc:${ST[k].c}" data-tip="${esc(ST[k].n+': '+ST[k].d(v))}">${ST[k].n} ${v}</span>`).join('')}</div>`}
 function intentParts(i,dmgv){let h='',t=[];
@@ -799,18 +895,18 @@ function intentParts(i,dmgv){let h='',t=[];
 function intentHTML(f){if(!f.i||f.hp<=0)return'';const p=intentParts(f.i,f.i.d?fdmg(f,f.i.d):0);return `<div class="intent" data-tip="${esc(p.t)}">${p.h}</div>`}
 function unitHTML(o){return `<div class="unit ${o.cls}"${o.id?` id="${o.id}"`:''}${o.a?` data-a="${o.a}" data-v="${o.v}"`:''}><div class="intent">${o.intent||''}</div><div class="sp">${o.sp}</div>${barHTML(o.hp,o.mhp,o.blk)}<div class="uname">${o.name}</div>${stsHTML(o.st||{})}</div>`}
 
-function renderTop(){const t=$('#top');if(S.scr==='title'){t.hidden=true;return}t.hidden=false;
+function renderTop(){const t=$('#top');if(S.scr==='title'||S.scr==='pick'){t.hidden=true;return}t.hidden=false;
  const z=zoneOf(S.pos&&S.pos.r);
  t.innerHTML=`<span class="brand">The Wyrm's Barrow</span><span class="chip hp" data-tip="Hit points"><svg><use href="#i-heart"/></svg>${S.hp}/${S.mhp}</span><span class="chip gold" data-tip="Gold"><svg><use href="#i-coin"/></svg>${S.gold}</span><span class="chip" data-tip="${esc(ZONES[z])}">Floor ${S.floor}</span><span class="relics">${S.relics.map(relicHTML).join('')}</span><span class="grow"></span><button class="chip" data-a="deck">Deck ${S.deck.length}</button><button class="chip" data-a="menu" aria-label="Menu"><svg class="mic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="mtx">Menu</span></button>`}
-function setScene(){const z=S.scr==='title'?0:zoneOf(S.pos&&S.pos.r);const wr=$('#view-wrap');wr.dataset.z=z;const d=$('#dark');const o=['#000',0];d.setAttribute('fill',o[0]);d.setAttribute('opacity',o[1]);
+function setScene(){const z=(S.scr==='title'||S.scr==='pick')?0:zoneOf(S.pos&&S.pos.r);const wr=$('#view-wrap');wr.dataset.z=z;const d=$('#dark');const o=['#000',0];d.setAttribute('fill',o[0]);d.setAttribute('opacity',o[1]);
  const sc=$('#scene');if(S.scr==='battle'){const tr=document.querySelector('.tray');sc.style.bottom=(tr?tr.offsetHeight:0)+'px'}else sc.style.bottom='0px'}
 
 function render(){
  renderTop();
- ({title:rTitle,map:rMap,battle:rBattle,reward:rReward,rest:rRest,shop:rShop,event:rEvent,over:rEnd,win:rEnd})[S.scr]();
+ ({title:rTitle,pick:rPick,map:rMap,battle:rBattle,reward:rReward,rest:rRest,shop:rShop,event:rEvent,over:rEnd,win:rEnd})[S.scr]();
  setScene();save();
 }
-const HOWTO=`<ul class="how"><li>Each turn you get <b>3 energy</b> and draw <b>5 cards</b>. A card's cost is in its top-left corner.</li><li><b>Attacks</b> (red) deal damage. <b>Skills</b> (blue) give Block and effects. <b>Powers</b> (gold) last the whole fight.</li><li><b>Block</b> soaks up damage until your next turn. The icons above each monster show what it will do next.</li><li>Tap a card to pick it up, then tap a monster. On a keyboard, number keys pick cards and E ends your turn.</li><li>Choose your path on the map. Elites guard relics, campfires let you rest or upgrade, and the Cinderwyrm waits at the bottom.</li></ul>`;
+const HOWTO=`<ul class="how"><li>Pick a hero: the <b>Knight</b>, the <b>Ranger</b> or the <b>Sorceress</b>. Each has their own cards.</li><li>Each turn you get <b>3 energy</b> and draw <b>5 cards</b>. A card's cost is in its top-left corner.</li><li><b>Attacks</b> (red) deal damage. <b>Skills</b> (blue) give Block and effects. <b>Powers</b> (gold) last the whole fight.</li><li><b>Block</b> soaks up damage until your next turn. The icons above each monster show what it will do next.</li><li>Tap a card to pick it up, then tap a monster. On a keyboard, number keys pick cards and E ends your turn.</li><li>Choose your path on the map. Elites guard relics, campfires let you rest or upgrade, and the Cinderwyrm waits at the bottom.</li></ul>`;
 
 function rTitle(){
  let saved=false,best=null;try{saved=!!localStorage.getItem(SAVE);best=JSON.parse(localStorage.getItem(BEST)||'null')}catch(e){}
@@ -819,6 +915,9 @@ function rTitle(){
  <div class="tableau"><div class="units">${unitHTML({cls:'me',sp:SP.knight(),hp:61,mhp:70,blk:8,name:'You',st:{mgt:2}})}<div class="foes">${unitHTML({cls:'foe sz-m',sp:SP.boar(),hp:31,mhp:42,name:'Thornback Boar',intent:demo(MV.gore,11),st:{exp:2}})}${unitHTML({cls:'foe sz-s fly',sp:SP.wisp(),hp:17,mhp:17,name:'Grave Wisp',intent:demo(MV.hex,4)})}</div></div></div></section>`,'title');
 }
 
+function rPick(){
+ view(`<div class="wrapc"><div class="panel pickp"><h2>Choose your hero</h2><p>Each hero has their own deck, card rewards and starting relic.</p><div class="heroes">${Object.entries(CHARS).map(([k,c])=>`<div class="hero"><div class="hpic"><div class="sp">${SP[k]()}</div></div><div class="hinfo"><h3>${c.n}</h3><p class="htag">${c.tag}</p><p class="hb">${c.blurb}</p><div class="hstats"><span class="chip hp"><svg><use href="#i-heart"/></svg>${c.hp} HP</span>${relicHTML(c.relic)}<span class="hrel"><b>${RELICS[c.relic].n}</b> ${RELICS[c.relic].d}</span></div><div class="hcard">${cardHTML({id:c.sig,u:0,k:'h'+k})}</div><button class="btn" data-a="hero" data-v="${k}">Play as ${c.short}</button></div></div>`).join('')}</div><div class="row" style="margin-top:16px"><button class="btn ghost" data-a="title">Back</button></div></div></div>`,'pick');
+}
 const LEG=[['fight','Fight','A monster blocks the path.'],['elite','Elite','A hard fight that guards a relic.'],['rest','Campfire','Rest to heal, or upgrade a card.'],['shop','Merchant','Buy cards and relics, or remove a card.'],['event','Mystery','Something strange. It could go either way.'],['chest','Treasure','A free relic and some gold.'],['boss','Cinderwyrm','The dragon at the bottom.']];
 let firstScroll=false;
 const mapRO=new ResizeObserver(()=>drawMap());
@@ -865,7 +964,7 @@ function rBattle(){
  if(shell('battle',`<section class="battle"><div class="stage" data-a="stage"><p class="hint" id="hint"></p><div class="units" id="units"></div></div><div class="tray"><div class="tl"><div class="orb" id="orb" data-tip="Energy: playing a card costs energy. It refills each turn."></div><button class="pile" data-a="pile" data-v="draw" id="pdraw"></button></div><div class="hand" id="hand"></div><div class="tr"><button class="endb" data-a="end" id="endb">End turn</button><span class="piles"><button class="pile" data-a="pile" data-v="disc" id="pdisc"></button><button class="pile" data-a="pile" data-v="exh" id="pexh" hidden></button></span></div></div></section>`)){handRO.disconnect();handRO.observe($('#hand'))}
  const sel=b.sel!=null?b.hand[b.sel]:null;
  $('.battle').classList.toggle('aim',!!(sel&&CARDS[sel.id].tg));
- $('#units').innerHTML=unitHTML({cls:'me',id:'u-p',sp:SP.knight(),hp:S.hp,mhp:S.mhp,blk:b.p.blk,name:'You',st:b.p.st})+`<div class="foes">${b.foes.map((f,i)=>unitHTML({cls:`foe sz-${FOES[f.k].sz}${f.k==='wisp'||f.k==='wraith'?' fly':''}${f.hp<=0?' dead':''}`,id:'u-'+i,a:'foe',v:i,sp:SP[f.k](),hp:f.hp,mhp:f.mhp,blk:f.blk,name:FOES[f.k].n,st:f.st,intent:intentHTML(f)})).join('')}</div>`;
+ $('#units').innerHTML=unitHTML({cls:'me',id:'u-p',sp:SP[S.char||'knight'](),hp:S.hp,mhp:S.mhp,blk:b.p.blk,name:'You',st:b.p.st})+`<div class="foes">${b.foes.map((f,i)=>unitHTML({cls:`foe sz-${FOES[f.k].sz}${f.k==='wisp'||f.k==='wraith'?' fly':''}${f.hp<=0?' dead':''}`,id:'u-'+i,a:'foe',v:i,sp:SP[f.k](),hp:f.hp,mhp:f.mhp,blk:f.blk,name:FOES[f.k].n,st:f.st,intent:intentHTML(f)})).join('')}</div>`;
  $('#units').style.setProperty('--ph',(-(performance.now()%3200)/1000).toFixed(2)+'s');
  $('#hand').innerHTML=b.hand.map((c,i)=>cardHTML(c,{a:'card',v:i,cls:(b.sel===i?' sel':'')+(canPlay(c)||b.phase!=='player'?'':' no')})).join('');
  layoutHand();
@@ -907,7 +1006,7 @@ function rEvent(){const e=EV[S.ev.id];
  ${S.ev.res?`<p class="res">${S.ev.res}</p><div class="opts"><div class="row"><button class="btn gilt" data-a="evnext">Continue</button></div></div>`:`<div class="opts">${e.o.map((o,i)=>`<button class="opt" data-a="evopt" data-v="${i}"${o.can&&!o.can()?' disabled':''}><b>${o.l}</b><span>${o.s}</span></button>`).join('')}</div>`}</div></div>`,'event');
 }
 function rEnd(){const won=S.scr==='win';
- view(`<div class="wrapc"><div class="panel"><div class="evart" style="padding:10px">${won?SP.knight():SP[S.lastFoe||'boar']()}</div><h2>${won?'The Cinderwyrm is slain':'Your journey ends'}</h2><p class="lead">${won?'The barrow falls silent. The dragon’s hoard glitters in the dark, and the long climb home can wait.':`You fell on floor ${S.floor}, in ${ZONES[zoneOf(S.pos&&S.pos.r)]}.`}</p>
+ view(`<div class="wrapc"><div class="panel"><div class="evart" style="padding:10px">${won?SP[S.char||'knight']():SP[S.lastFoe||'boar']()}</div><h2>${won?'The Cinderwyrm is slain':'Your journey ends'}</h2><p class="lead">${won?'The barrow falls silent. The dragon’s hoard glitters in the dark, and the long climb home can wait.':`You fell on floor ${S.floor}, in ${ZONES[zoneOf(S.pos&&S.pos.r)]}.`}</p>
  <div class="stats"><div><b>${S.floor}</b><span>Floors descended</span></div><div><b>${S.stats.kills}</b><span>Monsters slain</span></div><div><b>${S.stats.dmg}</b><span>Damage dealt</span></div><div><b>${S.stats.played}</b><span>Cards played</span></div><div><b>${S.deck.length}</b><span>Cards in deck</span></div><div><b>${S.relics.length}</b><span>Relics found</span></div></div>
  <div class="row"><button class="btn" data-a="new">${won?'Descend again':'Try again'}</button><button class="btn ghost" data-a="title">Title screen</button></div></div></div>`,'end');
 }
@@ -928,7 +1027,8 @@ function resume(s){S=s;
  render()}
 
 const ACT={
- new:()=>newRun(),
+ new:()=>{S={scr:'pick'};render()},
+ hero:v=>{if(CHARS[v])newRun(v)},
  cont:()=>{try{const s=JSON.parse(localStorage.getItem(SAVE));if(s&&s.scr)return resume(s)}catch(e){}msg('No saved run found.')},
  title:()=>{S={scr:'title'};render()},
  node:v=>{const[r,c]=v.split(',').map(Number);if(!avail().some(x=>x[0]===r&&x[1]===c))return;S.pos={r,c};S.path.push([r,c]);S.floor=r+1;enter(r===13?'boss':S.map[r][c].t)},

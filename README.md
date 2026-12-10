@@ -1,6 +1,16 @@
 # The Wyrm's Barrow
 
-A fantasy roguelike deckbuilding card game in the spirit of Slay the Spire. You play a wandering knight descending through the Thornwood, the Sunken Ruins and the Barrow to face the Cinderwyrm, a dragon sleeping on its hoard.
+A fantasy roguelike deckbuilding card game in the spirit of Slay the Spire. Descend through the Thornwood, the Sunken Ruins and the Barrow to face the Cinderwyrm, a dragon sleeping on its hoard.
+
+## Heroes
+
+| Hero | Style | Starting relic |
+| --- | --- | --- |
+| The Knight (70 HP) | Builds Might, shelters behind Block and lands heavy blows | Traveler's Flask: heal 6 HP after each fight |
+| The Ranger (62 HP) | Looses volleys of free Arrow cards and wears foes down with Poison | Hunter's Quiver: start each fight with 2 Arrows in hand |
+| The Sorceress (58 HP) | Stores up Mana, then spends it all on big spells | Moonstone: start each fight with 2 Mana |
+
+Each hero has their own starting deck and card pool, so card rewards and the merchant only offer cards that hero can use.
 
 **Play it here: https://mmacma-ma.github.io/wyrms-barrow/**
 
