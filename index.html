@@ -271,17 +271,17 @@ svg .o1{stroke:#1a120b;stroke-width:1.3;stroke-linejoin:round}
 .card.r-u .nm{box-shadow:inset 0 0 0 1px #6aa2c2,inset 0 -2px 0 #6aa2c2}
 .card.r-r .nm{box-shadow:inset 0 0 0 1px #c9962e,inset 0 -2px 0 #c9962e}
 .card.upg .nm{color:#2d7a30}
-.card .art{position:relative;overflow:hidden;width:100%;height:calc(var(--cw)*.38);flex:none;margin-top:3px;border-radius:4px;border:2px solid color-mix(in srgb,var(--k) 55%,#1a120b);background:radial-gradient(circle at 50% 60%,var(--a1) 0,transparent 64%),linear-gradient(165deg,var(--k),var(--a2));display:grid;place-items:center;color:#fff8e8;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),inset 0 -8px 12px rgba(0,0,0,.22)}
+.card .art{position:relative;overflow:hidden;width:100%;height:calc(var(--cw)*.4);flex:none;margin-top:3px;border-radius:4px;border:2px solid color-mix(in srgb,var(--k) 55%,#1a120b);background:radial-gradient(circle at 50% 60%,var(--a1) 0,transparent 64%),linear-gradient(165deg,var(--k),var(--a2));display:grid;place-items:center;padding-bottom:13px;color:#fff8e8;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),inset 0 -8px 12px rgba(0,0,0,.22)}
 .card .art::before{content:"";position:absolute;inset:0;background:var(--pat)}
-.card .art svg{position:relative;width:calc(var(--cw)*.27);height:calc(var(--cw)*.27);fill:rgba(255,248,232,.3);stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.card .art svg{position:relative;width:calc(var(--cw)*.24);height:calc(var(--cw)*.24);fill:rgba(255,248,232,.3);stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .card .art .gs{stroke:rgba(40,18,6,.5);fill:rgba(40,18,6,.2);transform:translate(1.1px,1.4px)}
-.card .ty{position:relative;z-index:1;margin-top:-7px;padding:1px 7px;border-radius:3px;background:color-mix(in srgb,var(--k) 85%,#1a120b);color:#fff8e8;font-size:12px;line-height:1.2;font-weight:800;box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.card .ty{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);z-index:1;padding:0 7px;border-radius:3px;background:color-mix(in srgb,var(--k) 78%,#1a120b);color:#fff8e8;font-size:11px;line-height:14px;font-weight:800;letter-spacing:.02em;white-space:nowrap;box-shadow:0 1px 0 rgba(0,0,0,.3)}
 .card .ds{font-size:clamp(12px,calc(var(--cw)*.098),15px);line-height:1.18;margin-top:3px;font-weight:500}
 .card .ds b.up{color:#2d7a30}.card .ds b.dn{color:#b3361f}
 .card.r-u::after,.card.r-r::after{content:"";position:absolute;right:5px;top:5px;width:8px;height:8px;transform:rotate(45deg);background:#6aa2c2;border:1px solid rgba(0,0,0,.25)}
 .card.r-r::after{background:var(--gold)}
 .card .ds.l{font-size:clamp(11px,calc(var(--cw)*.088),13.5px);line-height:1.12}
-@container (max-width:100px){.card .ty{display:none}.card .art{height:calc(var(--cw)*.26)}.card .ds{line-height:1.1}}
+@container (max-width:100px){.card .art{height:calc(var(--cw)*.3);padding:0;display:flex;align-items:center;justify-content:center;gap:4px}.card .art svg{width:calc(var(--cw)*.18);height:calc(var(--cw)*.18)}.card .ty{position:relative;left:auto;bottom:auto;transform:none;padding:0 5px}.card .ds,.card .ds.l{line-height:1.08}}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--cw),1fr));gap:22px 16px;justify-items:center;--cw:clamp(118px,26vw,150px);padding:10px 4px}
 .cgrid .card,.choice .card,.ware .card,.cmp .card{cursor:pointer;transition:transform .12s}
 .cgrid .card:hover,.choice .card:hover,.ware .card:hover{transform:translateY(-4px)}
@@ -478,7 +478,7 @@ const CARDS={
  flurry:{n:'Flurry',t:'atk',c:1,r:'u',tg:1,g:'claw',d:u=>`Deal ${dm(3)} damage ${u?4:3} times.`,p:(u,t)=>atk(t,3,u?4:3)},
  storm:{n:'Blade Storm',t:'atk',c:2,r:'u',g:'swirl',d:u=>`Deal ${dm(u?7:5)} damage to ALL enemies twice.`,p:u=>atkAll(u?7:5,2)},
  slam:{n:'Shield Slam',t:'atk',c:1,cu:0,r:'u',tg:1,g:'shield',d:u=>`Deal damage equal to your Block${inB()?` (${dm(S.b.p.blk)})`:''}.`,p:(u,t)=>atk(t,S.b.p.blk)},
- exploit:{n:'Exploit Weakness',t:'atk',c:1,r:'u',tg:1,g:'eye',d:u=>`Deal ${dm(u?12:9)} damage. If [Exposed]: gain 1 energy, draw 1.`,p:(u,t)=>{const ex=t.st.exp>0;atk(t,u?12:9);if(ex){S.b.e++;draw(1);fx('p','+1 energy','buf')}}},
+ exploit:{n:'Exploit Weakness',t:'atk',c:1,r:'u',tg:1,g:'eye',d:u=>`Deal ${dm(u?12:9)} damage. If [Exposed]: +1 energy, draw 1.`,p:(u,t)=>{const ex=t.st.exp>0;atk(t,u?12:9);if(ex){S.b.e++;draw(1);fx('p','+1 energy','buf')}}},
  miasma:{n:'Miasma',t:'skl',c:2,r:'u',g:'cloud',d:u=>`Apply ${u?6:4} [Poison] to ALL enemies.`,p:u=>alive().forEach(f=>debuff(f,'psn',u?6:4))},
  bulwark:{n:'Bulwark',t:'skl',c:2,r:'u',g:'tower',d:u=>`Gain ${bk(u?19:14)} Block.`,p:u=>block(u?19:14)},
  quicken:{n:'Quicken',t:'skl',c:0,r:'u',x:1,g:'bolt',d:u=>`Gain ${u?2:1} energy. Draw 1 card. [Exhaust].`,p:u=>{S.b.e+=u?2:1;draw(1)}},
@@ -489,7 +489,7 @@ const CARDS={
  thorns:{n:'Thorn Mail',t:'pwr',c:1,r:'u',g:'thorn',d:u=>`Gain ${u?5:3} [Barbed].`,p:u=>buff(P(),'brb',u?5:3)},
  discipline:{n:'Discipline',t:'pwr',c:1,r:'u',g:'shield',d:u=>`Gain ${u?3:2} [Grit].`,p:u=>buff(P(),'grt',u?3:2)},
  slayer:{n:'Dragonslayer',t:'atk',c:3,r:'r',tg:1,g:'sword',d:u=>`Deal ${dm(u?40:30)} damage.`,p:(u,t)=>atk(t,u?40:30)},
- vampiric:{n:'Vampiric Sweep',t:'atk',c:2,r:'r',x:1,g:'arc',d:u=>`Hit ALL enemies for ${dm(u?12:9)}. Heal unblocked damage. [Exhaust].`,p:u=>heal(atkAll(u?12:9))},
+ vampiric:{n:'Vampiric Sweep',t:'atk',c:2,r:'r',x:1,g:'arc',d:u=>`Hit ALL enemies for ${dm(u?12:9)}. Heal damage dealt. [Exhaust].`,p:u=>heal(atkAll(u?12:9))},
  tempest:{n:'Tempest',t:'atk',c:'X',r:'r',g:'swirl',d:u=>`Deal ${dm(u?7:5)} damage to ALL enemies X times.`,p:(u,t,x)=>atkAll(u?7:5,x)},
  virulence:{n:'Virulence',t:'skl',c:1,r:'r',tg:1,x:1,g:'drop',d:u=>`${u?'Triple':'Double'} the target's [Poison]. [Exhaust].`,p:(u,t)=>{if(t.st.psn){t.st.psn*=u?3:2;fx(t,'Poison '+t.st.psn,'sts')}}},
  fortress:{n:'Fortress',t:'skl',c:2,cu:1,r:'r',g:'tower',d:u=>`Double your Block.`,p:u=>{const p=P();fx('p','+'+p.blk,'blk');p.blk*=2}},
@@ -787,7 +787,7 @@ const view=(html,name)=>{const v=$('#view');v.dataset.s=name;v.innerHTML=html};
 function shell(name,html){const v=$('#view');if(v.dataset.s!==name){v.dataset.s=name;v.innerHTML=html;return true}return false}
 function relicHTML(id){const r=RELICS[id];return `<span class="relic" data-tip="${esc(r.n+': '+r.d)}"><svg viewBox="0 0 24 24">${RICON[id]}</svg></span>`}
 function cardHTML(c,o={}){const d=CARDS[c.id];const cs=costOf(c);const dtxt=d.d(c.u);const ty={atk:'Attack',skl:'Skill',pwr:'Power',sts:'Status',cur:'Curse'}[d.t];
- return `<div class="card t-${d.t} r-${d.r}${c.u?' upg':''}${o.cls||''}"${o.a?` data-a="${o.a}" data-v="${o.v}" role="button" tabindex="0"`:''} aria-label="${esc(d.n)}${c.u?'+':''}">${d.c===-1?'':`<span class="cost">${cs}</span>`}<span class="nm">${d.n}${c.u?'+':''}</span><span class="art"><svg viewBox="0 0 24 24"><use class="gs" href="#g-${d.g}"/><use href="#g-${d.g}"/></svg></span><span class="ty">${ty}</span><span class="ds${dtxt.replace(/<[^>]+>|\[|\]/g,'').length>44?' l':''}">${fmt(dtxt)}</span></div>`}
+ return `<div class="card t-${d.t} r-${d.r}${c.u?' upg':''}${o.cls||''}"${o.a?` data-a="${o.a}" data-v="${o.v}" role="button" tabindex="0"`:''} aria-label="${esc(d.n)}${c.u?'+':''}">${d.c===-1?'':`<span class="cost">${cs}</span>`}<span class="nm">${d.n}${c.u?'+':''}</span><span class="art"><svg viewBox="0 0 24 24"><use class="gs" href="#g-${d.g}"/><use href="#g-${d.g}"/></svg><span class="ty">${ty}</span></span><span class="ds${dtxt.replace(/<[^>]+>|\[|\]/g,'').length>44?' l':''}">${fmt(dtxt)}</span></div>`}
 function barHTML(hp,mhp,blk){return `<div class="bar${blk?' has-b':''}"><i style="width:${Math.max(0,hp/mhp*100)}%"></i><span>${hp}/${mhp}</span>${blk?`<b class="blk" data-tip="Block: soaks up damage until its next turn.">${blk}</b>`:''}</div>`}
 function stsHTML(st){return `<div class="sts">${Object.entries(st).filter(([,v])=>v).map(([k,v])=>`<span class="pill" style="--pc:${ST[k].c}" data-tip="${esc(ST[k].n+': '+ST[k].d(v))}">${ST[k].n} ${v}</span>`).join('')}</div>`}
 function intentParts(i,dmgv){let h='',t=[];
